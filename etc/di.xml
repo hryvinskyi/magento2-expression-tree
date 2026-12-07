@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\ExpressionTree\Api\ExpressionParserInterface"
+                type="Hryvinskyi\ExpressionTree\Model\ExpressionParser"/>
+    <preference for="Hryvinskyi\ExpressionTree\Api\ExpressionEvaluatorInterface"
+                type="Hryvinskyi\ExpressionTree\Model\ExpressionEvaluator"/>
+    <preference for="Hryvinskyi\ExpressionTree\Api\OperatorPoolInterface"
+                type="Hryvinskyi\ExpressionTree\Model\OperatorPool"/>
+    <preference for="Hryvinskyi\ExpressionTree\Api\Data\ExpressionInterface"
+                type="Hryvinskyi\ExpressionTree\Model\Expression"/>
+    <preference for="Hryvinskyi\ExpressionTree\Api\Data\GroupInterface"
+                type="Hryvinskyi\ExpressionTree\Model\Group"/>
+    <preference for="Hryvinskyi\ExpressionTree\Api\Data\ConditionInterface"
+                type="Hryvinskyi\ExpressionTree\Model\Condition"/>
+    <preference for="Hryvinskyi\ExpressionTree\Model\NodeFactoryInterface"
+                type="Hryvinskyi\ExpressionTree\Model\Factory\NodeFactoryAdapter"/>
+
+    <!-- Each operator is found by its own code; the item name only lets another module replace or remove it. -->
+    <type name="Hryvinskyi\ExpressionTree\Model\OperatorPool">
+        <arguments>
+            <argument name="operators" xsi:type="array">
+                <item name="equals" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\EqualsOperator</item>
+                <item name="not_equals" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\NotEqualsOperator</item>
+                <item name="one_of" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\OneOfOperator</item>
+                <item name="none_of" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\NoneOfOperator</item>
+                <item name="at_least" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\AtLeastOperator</item>
+                <item name="more_than" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\MoreThanOperator</item>
+                <item name="at_most" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\AtMostOperator</item>
+                <item name="less_than" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\LessThanOperator</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
