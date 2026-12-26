@@ -13,10 +13,12 @@ use Hryvinskyi\ExpressionTree\Model\ExpressionEvaluator;
 use Hryvinskyi\ExpressionTree\Model\ExpressionParser;
 use Hryvinskyi\ExpressionTree\Model\Operator\AtLeastOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\AtMostOperator;
+use Hryvinskyi\ExpressionTree\Model\Operator\ContainsOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\EqualsOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\LessThanOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\MoreThanOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\NoneOfOperator;
+use Hryvinskyi\ExpressionTree\Model\Operator\NotContainsOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\NotEqualsOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\OneOfOperator;
 use Hryvinskyi\ExpressionTree\Model\Operator\ValueOrder;
@@ -27,7 +29,7 @@ use Hryvinskyi\ExpressionTree\Model\StoredFormWriter;
  * The block's services built as the container builds them, a test vocabulary, and builders of the stored form
  *
  * The vocabulary's group type is `test/combine`. `colour` takes the equality and list operators, `size` equality and
- * the orderings, and `brand` offers `{}`, an operator no class implements.
+ * the orderings, and `brand` offers `~`, an operator no class implements.
  */
 class ExpressionTreeFixture
 {
@@ -51,6 +53,8 @@ class ExpressionTreeFixture
             new MoreThanOperator($order),
             new AtMostOperator($order),
             new LessThanOperator($order),
+            new ContainsOperator(),
+            new NotContainsOperator(),
         ]);
     }
 
@@ -69,7 +73,7 @@ class ExpressionTreeFixture
         return new VocabularyFake(self::GROUP_TYPE, [
             'colour' => ['==', '!=', '()', '!()'],
             'size' => ['==', '>=', '>', '<=', '<'],
-            'brand' => ['==', '{}'],
+            'brand' => ['==', '~'],
         ]);
     }
 

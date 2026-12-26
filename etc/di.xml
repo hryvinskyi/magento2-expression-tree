@@ -35,6 +35,8 @@
                 <item name="more_than" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\MoreThanOperator</item>
                 <item name="at_most" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\AtMostOperator</item>
                 <item name="less_than" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\LessThanOperator</item>
+                <item name="contains" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\ContainsOperator</item>
+                <item name="not_contains" xsi:type="object">Hryvinskyi\ExpressionTree\Model\Operator\NotContainsOperator</item>
             </argument>
         </arguments>
     </type>

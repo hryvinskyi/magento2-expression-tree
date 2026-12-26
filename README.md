@@ -9,19 +9,19 @@ It has no admin page, no setting, no table and no command. It is a block other p
 - **Parses** the stored text of a rule into an immutable tree, and refuses a text that is not a rule tree. The refusal names the place of the fault.
 - **Prints** a tree back into the stored text. A text that was parsed and printed again comes back unchanged.
 - **Evaluates** a tree against facts and answers yes or no.
-- **Compares** with eight operators, and takes more from any module.
+- **Compares** with ten operators, and takes more from any module.
 
 A rule a person saved half built is kept as it is: a condition may lack its operator or its value. Such a condition is printed back and asks nothing when the rule is evaluated.
 
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.x. The family is built and tested on 2.4.9.
-- PHP 8.1 to 8.5.
+- PHP 8.1 to 8.5 with the `mbstring` extension.
 - `magento/framework`.
 
 ## Installation
 
-Run from the Magento root. `hryvinskyi/magento2-mega-menu-pack` installs this package with the rest of the mega menu. A module that uses the block requires it.
+Run from the Magento root. A module that uses the block requires it.
 
 ```bash
 composer require hryvinskyi/magento2-expression-tree
@@ -88,6 +88,8 @@ A rule is a group. A group holds conditions and other groups.
 | `>` | `more_than` | No | the fact has a value above it |
 | `<=` | `at_most` | No | the fact has a value that is not above it |
 | `<` | `less_than` | No | the fact has a value below it |
+| `{}` | `contains` | No | the fact has a value with the condition's text in it, whatever the case of the letters |
+| `!{}` | `not_contains` | No | the fact has no value with the condition's text in it |
 
 The four orderings compare two numbers as numbers (`10` is above `9`). When either side is not a number they compare the two texts, which orders dates written as `YYYY-MM-DD` by day.
 
@@ -106,7 +108,7 @@ A fact that is not given differs from a fact given with no value. `FactsInterfac
 | Where | What |
 |---|---|
 | Preferences | `Api\ExpressionParserInterface`, `Api\ExpressionEvaluatorInterface`, `Api\OperatorPoolInterface`, the three data interfaces (`Api\Data\ExpressionInterface`, `GroupInterface`, `ConditionInterface`) and the internal `Model\NodeFactoryInterface` (adapter `Model\Factory\NodeFactoryAdapter`). |
-| Pool `Hryvinskyi\ExpressionTree\Model\OperatorPool` | Argument `operators`: the eight operators above. |
+| Pool `Hryvinskyi\ExpressionTree\Model\OperatorPool` | Argument `operators`: the ten operators above. |
 
 The package registers no route, layout, template, command, event, cron job, table or permission.
 
@@ -133,7 +135,7 @@ $holds = $this->evaluator->holds($expression, $this->facts);
 
 Implement `Hryvinskyi\ExpressionTree\Api\OperatorInterface` (`getCode()`, `takesList()`, `holds(array $factValues, array $conditionValues)`) and add it to the pool in your module's **global** `etc/di.xml`:
 
-This package registers its eight operators like this (two of them shown), and another module adds an item of its own to the same argument:
+This package registers its ten operators like this (two of them shown), and another module adds an item of its own to the same argument:
 
 ```xml
 <type name="Hryvinskyi\ExpressionTree\Model\OperatorPool">

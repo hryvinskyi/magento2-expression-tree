@@ -44,6 +44,11 @@ class OperatorsTest extends TestCase
             '"<=" a value above' => ['<=', ['6'], ['5'], false],
             '"<" a value below' => ['<', ['4'], ['5'], true],
             '"<" the same value' => ['<', ['5'], ['5'], false],
+            '"{}" the text inside a value, in another case' => ['{}', ['Red', 'Dark Blue'], ['blue'], true],
+            '"{}" the text in no value' => ['{}', ['Red'], ['blue'], false],
+            '"!{}" the text in no value' => ['!{}', ['Red'], ['blue'], true],
+            '"!{}" the text in one of several values' => ['!{}', ['Red', 'Dark Blue'], ['blue'], false],
+            '"!{}" a fact given with no value' => ['!{}', [], ['blue'], true],
             'numbers on both sides order as numbers' => ['>', ['10'], ['9'], true],
             'a side that is not a number orders the sides as text' => ['>', ['9a'], ['10'], true],
             'dates written YYYY-MM-DD order by day' => ['<', ['2026-11-30'], ['2026-12-01'], true],
@@ -78,6 +83,8 @@ class OperatorsTest extends TestCase
             '>' => ['>', false],
             '<=' => ['<=', false],
             '<' => ['<', false],
+            '{}' => ['{}', false],
+            '!{}' => ['!{}', false],
         ];
     }
 
@@ -91,6 +98,6 @@ class OperatorsTest extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        F::operators()->get('{}');
+        F::operators()->get('~');
     }
 }

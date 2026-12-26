@@ -66,7 +66,7 @@ class ExpressionRefusalTest extends TestCase
                 'conditions[1].conditions[0].operator',
             ],
             'an operator the field offers and no operator implements' => [
-                F::json(F::group('all', [F::condition('brand', '{}', 'acme')])),
+                F::json(F::group('all', [F::condition('brand', '~', 'acme')])),
                 'conditions[0].operator',
             ],
             'an attribute that is not text' => [

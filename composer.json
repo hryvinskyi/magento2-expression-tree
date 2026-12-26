@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-expression-tree",
     "description": "An expression tree for Magento 2: the stored form of a condition built from groups and comparisons, parsed, printed and evaluated against a set of facts.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "authors": [
         {
@@ -11,6 +11,7 @@
         }
     ],
     "require": {
+        "ext-mbstring": "*",
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
         "magento/framework": "*"
     },

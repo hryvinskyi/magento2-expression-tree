@@ -54,10 +54,14 @@ if (is_dir($generated)) {
 // standalone) is generated on demand into a temporary directory, as Magento's own unit test framework does.
 if (class_exists(\Magento\Framework\TestFramework\Unit\Autoloader\GeneratedClassesAutoloader::class)) {
     $generatedCodeAutoloader = new \Magento\Framework\TestFramework\Unit\Autoloader\GeneratedClassesAutoloader(
-        [
-            new \Magento\Framework\TestFramework\Unit\Autoloader\FactoryGenerator(),
-            new \Magento\Framework\TestFramework\Unit\Autoloader\ProxyGenerator(),
-        ],
+        array_map(
+            static fn (string $generator): object => new $generator(),
+            array_filter([
+                \Magento\Framework\TestFramework\Unit\Autoloader\FactoryGenerator::class,
+                // Not every supported Magento has one.
+                \Magento\Framework\TestFramework\Unit\Autoloader\ProxyGenerator::class,
+            ], class_exists(...))
+        ),
         new \Magento\Framework\Code\Generator\Io(
             new \Magento\Framework\Filesystem\Driver\File(),
             sys_get_temp_dir() . '/hryvinskyi-expression-tree-unit-generated'
